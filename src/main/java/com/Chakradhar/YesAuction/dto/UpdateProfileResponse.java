@@ -8,5 +8,6 @@ import lombok.Data;
 public class UpdateProfileResponse {
     private String username;
     private String email;
+    private String mobileNumber;
     private String message;
 }
