@@ -52,10 +52,12 @@ public class ProfileService {
 					currentUser.getId(),
 					currentUser.getUsername(),
 					currentUser.getEmail(),
+					currentUser.getMobileNumber(),
 					currentUser.getRoles(),
 					null, //add createdAt later 
 					0, //total auctionsCreated
-					0 //totalBidsPlaced
+					0,//totalBidsPlaced
+					currentUser.isMobileNumberVerified()
 				);
 	}
 	
@@ -167,15 +169,23 @@ public class ProfileService {
 	            throw new RuntimeException("Username is already taken");
 	        }
 	    }
+	    
+	    if(!currentUser.getMobileNumber().equals(request.getMobileNumber())) {
+	    	if(userRepository.existsByMobileNumber(request.getMobileNumber())) {
+	    		throw new RuntimeException("Same mobile number can't be used for two accounts.");
+	    	}
+	    }
 
 	    currentUser.setUsername(request.getUsername());
 	    currentUser.setEmail(request.getEmail());
+	    currentUser.setMobileNumber(request.getMobileNumber());
 
 	    userRepository.save(currentUser);
 
 	    return new UpdateProfileResponse(
 	            currentUser.getUsername(),
 	            currentUser.getEmail(),
+	            currentUser.getMobileNumber(),
 	            "Profile updated successfully"
 	    );
 	}
